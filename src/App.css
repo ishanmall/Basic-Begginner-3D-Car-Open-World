@@ -1,0 +1,220 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body,
+#root,
+.game-shell {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #7dd3fc;
+}
+
+.hud-top {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: min(94vw, 680px);
+  pointer-events: none;
+}
+
+.hud-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #0f172a;
+  border-radius: 12px;
+  padding: 6px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 110px;
+  box-shadow: 0 4px 0 #0f172a;
+}
+
+.hud-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #475569;
+}
+
+.hud-value {
+  font-size: 18px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.hud-hearts {
+  font-size: 17px;
+  line-height: 22px;
+}
+
+.nitro-card {
+  min-width: 130px;
+}
+
+.nitro-bar {
+  width: 100%;
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 4px;
+  border: 1.5px solid #0f172a;
+}
+
+.nitro-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #ef4444);
+  transition: width 0.08s linear;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 20;
+}
+
+.menu-panel {
+  background: #ffffff;
+  border: 3px solid #0f172a;
+  border-radius: 20px;
+  padding: 28px 32px;
+  text-align: center;
+  max-width: 420px;
+  width: 90vw;
+  box-shadow: 0 10px 0 #0f172a;
+}
+
+.menu-panel h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: 0.04em;
+}
+
+.menu-panel p {
+  margin: 8px 0;
+  color: #334155;
+  font-weight: 600;
+}
+
+.controls-hint {
+  font-size: 13px;
+  color: #64748b !important;
+}
+
+.final-score {
+  font-size: 22px;
+  color: #ea580c !important;
+}
+
+.best-score {
+  font-size: 15px;
+  color: #0284c7 !important;
+}
+
+.primary-btn {
+  margin-top: 16px;
+  background: #f59e0b;
+  color: #0f172a;
+  border: 3px solid #0f172a;
+  border-radius: 12px;
+  padding: 12px 28px;
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #0f172a;
+  transition: transform 0.1s ease;
+}
+
+.primary-btn:hover {
+  background: #fbbf24;
+}
+
+.primary-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0f172a;
+}
+
+.touch-controls {
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.touch-steer {
+  display: flex;
+  gap: 12px;
+}
+
+.touch-btn {
+  pointer-events: auto;
+  touch-action: none;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2.5px solid #0f172a;
+  border-radius: 16px;
+  min-width: 64px;
+  height: 60px;
+  font-size: 22px;
+  font-weight: 900;
+  color: #0f172a;
+  box-shadow: 0 4px 0 #0f172a;
+  cursor: pointer;
+}
+
+.boost-btn {
+  background: #fde047;
+  padding: 0 18px;
+  font-size: 16px;
+}
+
+.touch-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0f172a;
+}
+
+@media (max-width: 600px) {
+  .hud-top {
+    top: 10px;
+    gap: 6px;
+  }
+
+  .hud-card {
+    min-width: 82px;
+    padding: 5px 10px;
+  }
+
+  .hud-value {
+    font-size: 15px;
+  }
+
+  .nitro-card {
+    min-width: 100px;
+  }
+}
